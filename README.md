@@ -7,19 +7,19 @@ and the same component names, rebuilt the way the DashForDevs SDK
 (`dash4devs`) is built: TypeScript, compiled to `dist`, typed subpath exports,
 correct `"use client"` boundaries.
 
-Private. Version 0.1.0. ESM only. Node 18+.
+Version 0.1.0. ESM only. Node 18+.
 
 - API: `https://api.localplugseo.com` (unchanged default, overridable)
 - CDN: `https://cdn.localplugseo.com`
 
 ## Install
 
-The package is private and not on npm. Install it from its git repository
-once one exists, or vendor it the way Lionheart vendors the old SDK:
+The package is not on npm. Install it from its GitHub repository, or vendor
+it the way Lionheart vendors the old SDK:
 
 ```bash
-# from a git repo (placeholder path: the repo does not exist yet)
-npm install "lp-sdk@github:<owner>/lp-sdk"
+# from GitHub
+npm install "lp-sdk@github:CodeCraftStudios/lp-sdk"
 
 # or vendored into the site
 npm install ./vendor/lp-sdk
