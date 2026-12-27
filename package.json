@@ -1,0 +1,122 @@
+{
+  "name": "lp-sdk",
+  "version": "0.1.0",
+  "description": "LocalPlug SEO site SDK: connects a client website to the LocalPlug SEO site API (api.localplugseo.com) and CDN. Private.",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "browser": "./dist/browser.js",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./react": {
+      "types": "./dist/react/index.d.ts",
+      "import": "./dist/react/index.js",
+      "default": "./dist/react/index.js"
+    },
+    "./react/DashImage": {
+      "types": "./dist/react/DashImage.d.ts",
+      "import": "./dist/react/DashImage.js",
+      "default": "./dist/react/DashImage.js"
+    },
+    "./react/DashVideo": {
+      "types": "./dist/react/DashVideo.d.ts",
+      "import": "./dist/react/DashVideo.js",
+      "default": "./dist/react/DashVideo.js"
+    },
+    "./react/manifest.generated.js": {
+      "types": "./dist/react/manifest.generated.d.ts",
+      "import": "./dist/react/manifest.generated.js",
+      "default": "./dist/react/manifest.generated.js"
+    },
+    "./next": {
+      "types": "./dist/next/index.d.ts",
+      "import": "./dist/next/index.js",
+      "default": "./dist/next/index.js"
+    },
+    "./server": {
+      "types": "./dist/server/index.d.ts",
+      "react-server": "./dist/server/index.js",
+      "edge-light": "./dist/server/index.js",
+      "worker": "./dist/server/index.js",
+      "browser": "./dist/server/browser.js",
+      "node": "./dist/server/index.js",
+      "import": "./dist/server/index.js",
+      "default": "./dist/server/index.js"
+    },
+    "./utils": {
+      "types": "./dist/utils/index.d.ts",
+      "import": "./dist/utils/index.js",
+      "default": "./dist/utils/index.js"
+    },
+    "./media": {
+      "types": "./dist/media/index.d.ts",
+      "import": "./dist/media/index.js",
+      "default": "./dist/media/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "lp-sdk": "./dist/cli/bin.js",
+    "localplug": "./dist/cli/bin.js",
+    "localplugseo": "./dist/cli/bin.js"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "clean": "node scripts/clean.mjs",
+    "build": "npm run clean && tsc -p tsconfig.build.json && node scripts/postbuild.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "pretest": "npm run build",
+    "test": "vitest run",
+    "test:types": "tsc -p test/types/tsconfig.json",
+    "pack:check": "npm pack --dry-run"
+  },
+  "peerDependencies": {
+    "next": ">=14.0.0",
+    "react": ">=18.0.0",
+    "sharp": ">=0.33"
+  },
+  "peerDependenciesMeta": {
+    "next": {
+      "optional": true
+    },
+    "react": {
+      "optional": true
+    },
+    "sharp": {
+      "optional": true
+    }
+  },
+  "keywords": [
+    "localplugseo",
+    "localplug",
+    "sdk",
+    "nextjs",
+    "react"
+  ],
+  "author": "John Molina from CodeCraft Studios",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "jsdom": "^25.0.1",
+    "next": "^15.5.31",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^5.6.3",
+    "vitest": "^2.1.9"
+  }
+}
